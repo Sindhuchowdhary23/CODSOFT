@@ -1,4 +1,20 @@
-tasks = []
+import json
+import os
+
+TASK_FILE = "tasks.json"
+
+# Load tasks from file if it exists
+if os.path.exists(TASK_FILE):
+    with open(TASK_FILE, "r") as f:
+        tasks = json.load(f)
+else:
+    tasks = []
+
+# Function to save tasks to file
+def save_tasks():
+    with open(TASK_FILE, "w") as f:
+        json.dump(tasks, f, indent=4)
+
 # Function to show the menu
 def show_menu():
     print("\n--- To-Do List ---")
@@ -26,22 +42,34 @@ def view_tasks():
 # Function to mark a task as done
 def mark_done():
     view_tasks()
-    number = int(input("Enter task number to mark as done: "))
-    if 1 <= number <= len(tasks):
-        tasks[number - 1]["done"] = True
-        print("Task marked as done!")
-    else:
-        print("Invalid task number.")
+    if not tasks:
+        return
+    try:
+        number = int(input("Enter task number to mark as done: "))
+        if 1 <= number <= len(tasks):
+            tasks[number - 1]["done"] = True
+            save_tasks()  # Save after marking done
+            print("Task marked as done!")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Please enter a valid number.")
 
 # Function to delete a task
 def delete_task():
     view_tasks()
-    number = int(input("Enter task number to delete: "))
-    if 1 <= number <= len(tasks):
-        removed = tasks.pop(number - 1)
-        print(f"Deleted task: {removed['task']}")
-    else:
-        print("Invalid task number.")
+    if not tasks:
+        return
+    try:
+        number = int(input("Enter task number to delete: "))
+        if 1 <= number <= len(tasks):
+            removed = tasks.pop(number - 1)
+            save_tasks()  # Save after deletion
+            print(f"Deleted task: {removed['task']}")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Please enter a valid number.")
 
 # Main program loop
 while True:

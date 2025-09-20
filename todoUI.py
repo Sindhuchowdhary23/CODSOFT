@@ -1,4 +1,4 @@
-import streamlit as st
+import streamlit as st # type: ignore
 
 # Initialize session state
 if "tasks" not in st.session_state:
